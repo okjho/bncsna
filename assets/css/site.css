@@ -1019,3 +1019,8 @@ body .site-nav .mobile-language-switcher { display: flex; margin: 0; }
   .d-location__inner { grid-template-columns: 1fr; gap: 40px; }
   .d-location__info div { grid-template-columns: 80px 1fr; }
 }
+
+/* 첫 화면 배경 영상 */
+.d-hero__slide video { width: 100%; height: 100%; object-fit: cover; }
+.d-quote::before { background: linear-gradient(rgba(0, 0, 0, .6), rgba(0, 0, 0, .6)), url("../media/aerial-yard.jpg") center / cover fixed; }
+@media (max-width: 980px) { .d-quote::before { background-attachment: scroll; } }

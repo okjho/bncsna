@@ -29,3 +29,11 @@ PC·모바일 화면을 한 번에 보려면 `https://okjho.github.io/bncsna/pre
 
 ## 더 lolab 느낌을 내려면 회사에서 받을 자료
 - 첫 화면 배경 영상(10~20초), 고객사 로고, 실제 성과 숫자(절감률 등), 고객 후기, 회사 주소(지도용)
+
+## 무료 소재 출처
+`assets/media/`의 영상·사진은 Mixkit(mixkit.co) 무료 영상입니다. 출처 표기 없이 상업·비상업 사이트에 쓸 수 있는 소재이며,
+영상 자체를 되팔거나 그대로 재배포하는 것은 안 됩니다. 회사 실제 영상이 생기면 같은 파일 이름으로 바꾸면 됩니다.
+- hero-sea: Cargo ship sailing from a coast seen from the air (34288)
+- hero-china: Shanghai containerport and cranes working (31011)
+- hero-korea: Busan containerport at sunset (30124)
+- aerial-yard: Huge container area on a shoreline, aerial shot (36309)

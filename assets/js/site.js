@@ -98,10 +98,23 @@
     var label = root.querySelector('[data-slide-label]');
     var names = ['Sea & Air Logistics', 'China Consolidation', '3-Day China to Korea'];
     var i = 0;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function play(slide) {
+      var v = slide.querySelector('video');
+      if (!v || reduce) return;
+      v.preload = 'auto';
+      try { v.currentTime = 0; } catch (e) {}
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    }
     function show(n) {
-      slides[i].classList.remove('is-active');
+      var old = slides[i];
       i = n % slides.length;
+      if (old !== slides[i]) old.classList.remove('is-active');
       slides[i].classList.add('is-active');
+      play(slides[i]);
+      var next = slides[(i + 1) % slides.length].querySelector('video');
+      if (next) next.preload = 'auto';
+      setTimeout(function () { var v = old.querySelector('video'); if (v && old !== slides[i]) v.pause(); }, 1700);
       if (cur) cur.textContent = '0' + (i + 1);
       if (label) label.textContent = names[i] || '';
       if (bar) { bar.classList.remove('is-run'); void bar.offsetWidth; bar.classList.add('is-run'); }
