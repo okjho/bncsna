@@ -12,5 +12,10 @@ window.SITE_CONFIG = {
   // 문의하기 페이지에 표시할 회사 연락처
   phone: "",
   email: "",
-  address: ""
+  address: "서울 금천구 디지털로9길 99 (가산동, 스타밸리) 1202호",
+  // 영어·중국어 화면에 보일 주소 (비우면 한국어 주소가 그대로 보임)
+  addressEn: "1202, Star Valley, 99 Digital-ro 9-gil, Geumcheon-gu, Seoul, Korea",
+  addressZh: "首尔特别市 衿川区 数码路9街 99 (加山洞, Star Valley) 1202号",
+  // 지도에서 찾을 주소 (건물 번지까지만)
+  mapQuery: "서울 금천구 디지털로9길 99"
 };

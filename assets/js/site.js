@@ -111,3 +111,24 @@
     setInterval(function () { show(i + 1); }, 6000);
   });
 })();
+
+/* 오시는 길: 설정 파일의 주소로 지도와 지도 앱 링크 채우기 */
+(function () {
+  'use strict';
+  document.addEventListener('DOMContentLoaded', function () {
+    var box = document.querySelector('[data-location]');
+    if (!box) return;
+    var cfg = window.SITE_CONFIG || {};
+    var q = String(cfg.mapQuery || cfg.address || '').trim();
+    if (!q) { box.hidden = true; return; }
+    var e = encodeURIComponent(q);
+    var frame = box.querySelector('[data-map-embed]');
+    if (frame) frame.src = 'https://maps.google.com/maps?q=' + e + '&hl=ko&z=17&output=embed';
+    var links = {
+      naver: 'https://map.naver.com/p/search/' + e,
+      kakao: 'https://map.kakao.com/link/search/' + e,
+      google: 'https://www.google.com/maps/search/?api=1&query=' + e
+    };
+    box.querySelectorAll('[data-map-link]').forEach(function (a) { a.href = links[a.getAttribute('data-map-link')]; });
+  });
+})();
