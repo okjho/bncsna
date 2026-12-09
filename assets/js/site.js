@@ -145,3 +145,30 @@
     box.querySelectorAll('[data-map-link]').forEach(function (a) { a.href = links[a.getAttribute('data-map-link')]; });
   });
 })();
+
+/* 찾아오는 길: 주소 복사 */
+(function () {
+  document.querySelectorAll('[data-copy-address]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var addr = btn.parentNode.querySelector('.d-location__card-addr');
+      var text = addr ? addr.textContent.trim() : '';
+      if (!text) return;
+      var done = function () {
+        var lang = (document.documentElement.lang || 'ko').slice(0, 2);
+        var original = btn.textContent;
+        btn.textContent = { en: 'Copied', zh: '已复制' }[lang] || '복사됨';
+        btn.classList.add('is-done');
+        setTimeout(function () { btn.textContent = original; btn.classList.remove('is-done'); }, 1800);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        ta.remove();
+      }
+    });
+  });
+})();

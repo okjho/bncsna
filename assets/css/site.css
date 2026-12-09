@@ -999,25 +999,43 @@ body .site-nav .mobile-language-switcher { display: flex; margin: 0; }
 .fm__body { padding-top: calc(var(--header-h) + 16px); padding-bottom: 32px; }
 .fm-link { padding: 14px 0; }
 
-/* 오시는 길 */
+/* 찾아오는 길 */
 .d-location { padding: 150px 0; background: #fff; }
-.d-location__inner { display: grid; grid-template-columns: 1fr 1.4fr; gap: 72px; align-items: center; }
-.d-location__info { margin: 40px 0 0; border-top: 1px solid var(--ink); }
-.d-location__info div { display: grid; grid-template-columns: 100px 1fr; gap: 16px; padding: 20px 0; border-bottom: 1px solid var(--line); }
-.d-location__info dt { color: var(--muted); font-size: .88rem; font-weight: 700; }
-.d-location__info dd { margin: 0; color: var(--ink); font-weight: 600; }
-.d-location__links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; }
+.d-location__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin-bottom: 48px; }
+.d-location__desc { margin: 20px 0 0; color: var(--muted); font-size: 1.05rem; }
+.d-location__links { display: flex; flex-wrap: wrap; gap: 10px; }
 .d-maplink { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border: 1px solid var(--line); border-radius: 999px; font-size: .9rem; font-weight: 700; color: var(--ink); transition: all .3s; }
 .d-maplink::after { content: "↗"; font-size: .8rem; }
 .d-maplink:hover { color: #fff; background: var(--ink); border-color: var(--ink); }
-.d-location__map { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-soft); border-radius: 24px; }
-.d-location__map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(.85) contrast(1.05); transition: filter .5s; }
+.d-location__map { position: relative; height: 560px; overflow: hidden; background: var(--bg-soft); border-radius: 28px; }
+.d-location__map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(.8) contrast(1.05); transition: filter .5s; }
 .d-location__map:hover iframe { filter: none; }
+.d-location__card { position: absolute; left: 32px; bottom: 32px; width: min(380px, calc(100% - 64px)); padding: 28px 30px; background: var(--ink); color: #fff; border-radius: 20px; box-shadow: 0 24px 60px rgba(0, 0, 0, .25); }
+.d-location__card-name { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 1rem; letter-spacing: .02em; }
+.d-location__card-name img { filter: brightness(0) invert(1); }
+.d-location__card-addr { margin: 0 0 20px; font-size: 1.02rem; line-height: 1.6; color: rgba(255, 255, 255, .85); }
+.d-location__copy { height: 40px; padding: 0 18px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 999px; background: transparent; color: #fff; font: inherit; font-size: .86rem; font-weight: 700; cursor: pointer; transition: all .3s; }
+.d-location__copy:hover, .d-location__copy.is-done { background: #fff; color: var(--ink); }
+.d-location__ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 56px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+.d-location__ways li { padding: 36px 32px 8px 0; }
+.d-location__ways li + li { padding-left: 32px; border-left: 1px solid var(--line); }
+.d-location__num { display: block; margin-bottom: 18px; color: var(--muted); font-size: .85rem; font-weight: 700; letter-spacing: .1em; }
+.d-location__ways h3 { margin: 0 0 12px; font-size: 1.3rem; color: var(--ink); }
+.d-location__ways p { margin: 0; color: var(--muted); line-height: 1.75; }
+.d-location__info { margin: 0; }
+.d-location__info div { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 4px 0; }
+.d-location__info dt { color: var(--muted); font-size: .82rem; font-weight: 700; }
+.d-location__info dd { margin: 0; color: var(--ink); font-weight: 600; word-break: break-all; }
 .contact-layout + .d-location, .section + .d-location { padding-top: 40px; }
 @media (max-width: 980px) {
   .d-location { padding: 100px 0; }
-  .d-location__inner { grid-template-columns: 1fr; gap: 40px; }
-  .d-location__info div { grid-template-columns: 80px 1fr; }
+  .d-location__head { flex-direction: column; align-items: flex-start; gap: 24px; margin-bottom: 32px; }
+  .d-location__map { height: auto; border-radius: 20px; background: var(--ink); }
+  .d-location__map iframe { position: relative; display: block; height: 340px; }
+  .d-location__card { position: static; width: auto; border-radius: 0; box-shadow: none; padding: 24px; }
+  .d-location__ways { grid-template-columns: 1fr; margin-top: 40px; }
+  .d-location__ways li, .d-location__ways li + li { padding: 28px 0; border-left: 0; }
+  .d-location__ways li + li { border-top: 1px solid var(--line); }
 }
 
 /* 첫 화면 배경 영상 */
