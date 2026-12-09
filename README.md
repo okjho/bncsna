@@ -18,6 +18,9 @@ lolab.com 같은 흑백 톤·전체 화면 메뉴 스타일로 새로 만든 회
 2. Settings → Pages → Source: Deploy from a branch → Branch: `main`, 폴더 `/ (root)` → Save
 3. 1~2분 뒤 `https://okjho.github.io/bncsna/` 에서 확인
 
+PC·모바일 화면을 한 번에 보려면 `https://okjho.github.io/bncsna/preview/`
+(페이지·보기 방식 선택, 새 탭에서 열기 지원. 실제 공개 때는 `preview` 폴더를 지워도 됩니다.)
+
 ## 실제 공개 전 할 일
 - 모든 HTML의 `<meta name="robots" content="noindex, nofollow">` 삭제
 - `assets/js/site-config.js`에 Web3Forms 키와 회사 연락처 입력

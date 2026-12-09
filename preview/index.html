@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>비앤씨해운항공 · 화면 미리보기</title>
+  <link rel="stylesheet" href="../assets/fonts/pretendard.css">
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #121b2e;
+      --line: #22304d;
+      --text: #e6edf8;
+      --muted: #8796b0;
+      --accent: #3d7dff;
+      --blue: #3287e4;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex;
+      flex-direction: column;
+      color: var(--text);
+      background: var(--bg);
+      font-family: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+    }
+
+    /* 상단 도구 막대 */
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 22px;
+      padding: 12px 20px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+    }
+    .bar h1 {
+      margin: 0 8px 0 0;
+      font-size: 1rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .bar h1 small {
+      margin-left: 6px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .group > span {
+      color: var(--muted);
+      font-size: .8rem;
+      font-weight: 700;
+    }
+    .seg {
+      display: inline-flex;
+      padding: 3px;
+      background: #0b1220;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+    }
+    .seg button {
+      padding: 7px 13px;
+      color: var(--muted);
+      background: transparent;
+      border: 0;
+      border-radius: 7px;
+      font: inherit;
+      font-size: .86rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .seg button[aria-pressed="true"] {
+      color: #fff;
+      background: var(--blue);
+    }
+    .seg[data-key="design"] button[aria-pressed="true"] {
+      background: var(--accent);
+    }
+    select {
+      padding: 8px 10px;
+      color: var(--text);
+      background: #0b1220;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      font: inherit;
+      font-size: .86rem;
+    }
+    .open-link {
+      margin-left: auto;
+      color: var(--text);
+      font-size: .85rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+    }
+    .open-link:hover { border-color: var(--blue); }
+
+    .note {
+      padding: 8px 20px;
+      color: var(--muted);
+      font-size: .8rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .note b { color: var(--text); }
+
+    /* 미리보기 영역 */
+    .stage {
+      flex: 1;
+      display: flex;
+      gap: 28px;
+      min-height: 0;
+      padding: 24px;
+      overflow: auto;
+    }
+    .device {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .device__label {
+      margin-bottom: 10px;
+      color: var(--muted);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+    }
+
+    /* 데스크톱: 1440px 화면을 축소해서 표시 */
+    .desktop {
+      flex: 1;
+      min-width: 0;
+    }
+    .browser {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.4);
+    }
+    .browser__top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 12px;
+      background: #1a2338;
+    }
+    .browser__top i {
+      width: 10px; height: 10px; border-radius: 50%; background: #3a4663;
+    }
+    .browser__url {
+      margin-left: 12px;
+      color: var(--muted);
+      font-size: .74rem;
+    }
+    .browser__view {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+    }
+    .browser__view iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1440px;
+      border: 0;
+      transform-origin: 0 0;
+    }
+
+    /* 모바일: 실제 폰 크기(390 × 844) */
+    .mobile {
+      flex: 0 0 auto;
+      align-items: center;
+    }
+    .phone {
+      position: relative;
+      width: 414px;
+      height: 868px;
+      padding: 12px;
+      background: #05080f;
+      border: 1px solid #2a3552;
+      border-radius: 54px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.45), inset 0 0 0 2px #111827;
+    }
+    .phone::before {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      top: 22px;
+      left: 50%;
+      width: 110px;
+      height: 30px;
+      background: #05080f;
+      border-radius: 20px;
+      transform: translateX(-50%);
+    }
+    .phone__screen {
+      width: 390px;
+      height: 844px;
+      overflow: hidden;
+      background: #fff;
+      border-radius: 42px;
+    }
+    .phone__status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 50px;
+      padding: 6px 30px 0 34px;
+      color: #0b1220;
+      font-size: .86rem;
+      font-weight: 700;
+    }
+    .phone iframe {
+      display: block;
+      width: 390px;
+      height: 794px;
+      border: 0;
+    }
+    .phone-wrap {
+      transform-origin: top center;
+    }
+
+    body[data-view="desktop"] .mobile,
+    body[data-view="mobile"] .desktop { display: none; }
+    body[data-view="mobile"] .stage { justify-content: center; }
+
+    @media (max-width: 900px) {
+      .open-link { margin-left: 0; }
+      body[data-view="both"] .desktop { display: none; }
+      .stage { justify-content: center; padding: 16px; }
+    }
+  </style>
+</head>
+<body data-view="both">
+  <header class="bar">
+    <h1>비앤씨 해운항공 <small>PC · 모바일 미리보기</small></h1>
+
+    <div class="group">
+      <span>페이지</span>
+      <select id="page" aria-label="페이지">
+        <option value="index.html">메인</option>
+        <option value="about.html">회사소개</option>
+        <option value="services.html">서비스</option>
+        <option value="china.html">중국물류</option>
+        <option value="consulting.html">컨설팅</option>
+        <option value="three-day.html">3일 운송 서비스</option>
+        <option value="contact.html">문의하기</option>
+        <option value="privacy.html">개인정보처리방침</option>
+      </select>
+    </div>
+
+    <div class="group">
+      <span>보기</span>
+      <div class="seg" data-key="view" role="group" aria-label="보기 방식">
+        <button type="button" data-value="both">나란히</button>
+        <button type="button" data-value="desktop">데스크톱</button>
+        <button type="button" data-value="mobile">모바일</button>
+      </div>
+    </div>
+
+    <a class="open-link" id="openLink" href="#" target="_blank" rel="noopener">새 탭에서 열기 ↗</a>
+  </header>
+
+  <div class="note" id="note"></div>
+
+  <main class="stage">
+    <section class="device desktop">
+      <div class="device__label">DESKTOP · 1440px</div>
+      <div class="browser">
+        <div class="browser__top"><i></i><i></i><i></i><span class="browser__url" id="urlDesktop"></span></div>
+        <div class="browser__view" id="desktopView">
+          <iframe id="desktopFrame" title="데스크톱 미리보기"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="device mobile">
+      <div class="device__label">MOBILE · 390px</div>
+      <div class="phone-wrap" id="phoneWrap">
+        <div class="phone"><div class="phone__screen"><div class="phone__status"><span>9:41</span><span>●●● ▮</span></div><iframe id="mobileFrame" title="모바일 미리보기"></iframe></div></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const NOTE = '신규 사이트 · 흑백 톤, 전체 화면 메뉴(☰), 첫 화면 사진 자동 전환. 미리보기 안에서 메뉴를 눌러 페이지를 옮길 수 있습니다.';
+    const params = new URLSearchParams(location.search);
+    const state = {
+            page: params.get('page') || 'index.html',
+      view: params.get('view') || 'both'
+    };
+
+    const desktopFrame = document.getElementById('desktopFrame');
+    const mobileFrame = document.getElementById('mobileFrame');
+    const desktopView = document.getElementById('desktopView');
+    const phoneWrap = document.getElementById('phoneWrap');
+    const pageSelect = document.getElementById('page');
+
+    function fitDesktop() {
+      const w = desktopView.clientWidth;
+      const h = desktopView.clientHeight;
+      const scale = Math.min(w / 1440, 1);
+      desktopFrame.style.transform = `scale(${scale})`;
+      desktopFrame.style.height = (h / scale) + 'px';
+    }
+
+    function fitPhone() {
+      const stage = document.querySelector('.stage');
+      const avail = stage.clientHeight - 60;
+      const scale = Math.min(1, avail / 868);
+      phoneWrap.style.transform = `scale(${scale})`;
+      phoneWrap.style.height = (868 * scale) + 'px';
+      phoneWrap.style.width = (414 * scale) + 'px';
+      phoneWrap.style.transformOrigin = 'top left';
+    }
+
+    function render() {
+      const url = `../${state.page}`;
+      if (desktopFrame.getAttribute('src') !== url) desktopFrame.setAttribute('src', url);
+      if (mobileFrame.getAttribute('src') !== url) mobileFrame.setAttribute('src', url);
+      document.getElementById('openLink').href = url;
+      document.getElementById('urlDesktop').textContent = 'okjho.github.io/bncsna/' + state.page;
+      document.getElementById('note').textContent = NOTE;
+      document.body.dataset.view = state.view;
+      pageSelect.value = state.page;
+      document.querySelectorAll('.seg').forEach((seg) => {
+        seg.querySelectorAll('button').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.dataset.value === state[seg.dataset.key]));
+        });
+      });
+      history.replaceState(null, '', `?page=${state.page}&view=${state.view}`);
+      requestAnimationFrame(() => { fitDesktop(); fitPhone(); });
+    }
+
+    document.querySelectorAll('.seg').forEach((seg) => {
+      seg.addEventListener('click', (e) => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        state[seg.dataset.key] = b.dataset.value;
+        render();
+      });
+    });
+    pageSelect.addEventListener('change', () => { state.page = pageSelect.value; render(); });
+
+    // 미리보기 안에서 다른 페이지로 이동하면 선택 상자도 따라가도록
+    [desktopFrame, mobileFrame].forEach((frame) => {
+      frame.addEventListener('load', () => {
+        try {
+          const path = frame.contentWindow.location.pathname;
+          const file = path.split('/').pop() || 'index.html';
+          if (file !== state.page && [...pageSelect.options].some((o) => o.value === file)) {
+            state.page = file;
+            render();
+          }
+        } catch (_) { /* 다른 출처면 무시 */ }
+      });
+    });
+
+    window.addEventListener('resize', () => { fitDesktop(); fitPhone(); });
+    render();
+  </script>
+</body>
+</html>
