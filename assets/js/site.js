@@ -1,0 +1,113 @@
+/* 디자인 C 전용 화면 효과: 헤더 전환, 서비스 탭, 숫자 카운트, 맨 위로, 스크롤 진행 바 */
+(function () {
+  'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function ready(fn) {
+    if (document.readyState !== 'loading') fn();
+    else document.addEventListener('DOMContentLoaded', fn);
+  }
+
+  ready(function () {
+    var header = document.querySelector('[data-header]');
+    var toTop = document.querySelector('[data-to-top]');
+    var bar = document.createElement('div');
+    bar.className = 'scroll-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+
+    function onScroll() {
+      var y = window.scrollY || window.pageYOffset;
+      if (header) header.classList.toggle('is-solid', y > 40);
+      if (toTop) toTop.classList.toggle('is-visible', y > 600);
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.setProperty('--progress', max > 0 ? Math.min(y / max, 1) : 0);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    onScroll();
+
+    if (toTop) {
+      toTop.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      });
+    }
+
+    // 서비스 탭 (방향키로도 이동)
+    document.querySelectorAll('[data-tabs]').forEach(function (root) {
+      var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+      function select(tab, focus) {
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          var panel = document.getElementById(t.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !on;
+        });
+        if (focus) tab.focus();
+        if (window.innerWidth <= 980) tab.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' });
+      }
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener('click', function () { select(tab, false); });
+        tab.addEventListener('keydown', function (e) {
+          var next = null;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = tabs[(i + 1) % tabs.length];
+          else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = tabs[(i - 1 + tabs.length) % tabs.length];
+          else if (e.key === 'Home') next = tabs[0];
+          else if (e.key === 'End') next = tabs[tabs.length - 1];
+          if (next) { e.preventDefault(); select(next, true); }
+        });
+      });
+    });
+
+    // 숫자 카운트 (30+ → 0부터 30까지)
+    var stats = document.querySelectorAll('.stat-value');
+    function count(el) {
+      var m = el.textContent.trim().match(/^(\d+)(.*)$/);
+      if (!m || reduce) return;
+      var end = parseInt(m[1], 10), suffix = m[2], start = null, dur = 1600;
+      function step(ts) {
+        if (start === null) start = ts;
+        var p = Math.min((ts - start) / dur, 1);
+        var eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(end * eased) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { count(entry.target); io.unobserve(entry.target); }
+        });
+      }, { threshold: 0.6 });
+      stats.forEach(function (s) { io.observe(s); });
+    }
+  });
+})();
+
+/* 메인 첫 화면 사진 자동 전환 (6초마다) */
+(function () {
+  'use strict';
+  document.addEventListener('DOMContentLoaded', function () {
+    var root = document.querySelector('[data-slider]');
+    if (!root) return;
+    var slides = root.querySelectorAll('.d-hero__slide');
+    var cur = root.querySelector('[data-slide-current]');
+    var bar = root.querySelector('[data-slide-bar]');
+    var label = root.querySelector('[data-slide-label]');
+    var names = ['Sea & Air Logistics', 'China Consolidation', '3-Day China to Korea'];
+    var i = 0;
+    function show(n) {
+      slides[i].classList.remove('is-active');
+      i = n % slides.length;
+      slides[i].classList.add('is-active');
+      if (cur) cur.textContent = '0' + (i + 1);
+      if (label) label.textContent = names[i] || '';
+      if (bar) { bar.classList.remove('is-run'); void bar.offsetWidth; bar.classList.add('is-run'); }
+    }
+    show(0);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    setInterval(function () { show(i + 1); }, 6000);
+  });
+})();
