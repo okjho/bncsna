@@ -1008,8 +1008,7 @@ body .site-nav .mobile-language-switcher { display: flex; margin: 0; }
 .d-maplink::after { content: "↗"; font-size: .8rem; }
 .d-maplink:hover { color: #fff; background: var(--ink); border-color: var(--ink); }
 .d-location__map { position: relative; height: 560px; overflow: hidden; background: var(--bg-soft); border-radius: 28px; }
-.d-location__map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(.8) contrast(1.05); transition: filter .5s; }
-.d-location__map:hover iframe { filter: none; }
+.d-location__map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .d-location__card { position: absolute; left: 32px; bottom: 32px; width: min(380px, calc(100% - 64px)); padding: 28px 30px; background: var(--ink); color: #fff; border-radius: 20px; box-shadow: 0 24px 60px rgba(0, 0, 0, .25); }
 .d-location__card-name { display: flex; align-items: center; gap: 10px; margin: 0 0 14px; font-size: 1rem; letter-spacing: .02em; }
 .d-location__card-name img { filter: brightness(0) invert(1); }
