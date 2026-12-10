@@ -40,7 +40,7 @@ PC·모바일 화면을 한 번에 보려면 `https://okjho.github.io/bncsna/pre
 
 ## 공유 미리보기·검색용 파일 (2026-12)
 
-- 카톡·문자로 링크를 보내면 `assets/images/og-image.jpg`(1200×630)가 미리보기 사진으로 뜹니다.
+- 카톡·문자로 링크를 보내면 `assets/images/og-logo.jpg`(1200×630, 파란 배경 + 로고)가 미리보기 사진으로 뜹니다.
 - 휴대폰 홈 화면에 추가하면 `assets/images/apple-touch-icon.png` 아이콘이 쓰입니다.
 - `sitemap.xml`, `robots.txt`: 네이버 서치어드바이저·구글 서치콘솔 등록용입니다.
 - `404.html`: 없는 주소로 들어왔을 때 보이는 안내 페이지입니다.
