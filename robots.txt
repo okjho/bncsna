@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /preview/
+
+Sitemap: https://okjho.github.io/bncsna/sitemap.xml
