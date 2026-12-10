@@ -53,3 +53,7 @@ PC·모바일 화면을 한 번에 보려면 `https://okjho.github.io/bncsna/pre
 - `sitemap.xml` 의 모든 주소
 - `robots.txt` 의 `Sitemap:` 줄
 - 함께 할 일: 각 페이지의 `noindex` 줄 삭제
+
+## 현재 도메인 주소 및 Preview 도메인
+- https://okjho.github.io/bncsna/
+- https://okjho.github.io/bncsna/preview/
